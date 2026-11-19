@@ -1,317 +1,230 @@
-/* Southbag Todo List — house style, "Registry of Obligations" edition.
-   The other Southbag products went with grey bevels, ridge borders and general blur.
-   This one is a carbon-copy government form: ruled ledger paper, typewriter type,
-   rubber stamps, punched holes, perforated edges, and panels stacked like a photocopy
-   nobody aligned. No icons, no emoji. Colour is limited to stamp red and ledger blue.
-   The hostile parts (inverse button sizes, decoys, mislabels) live in the markup;
-   this file merely makes them look like a different department issued them. */
+/* Southbag Todo List — now following the Southbag Online Banking theme, by request.
+   The Registry's carbon-copy look has been repossessed by the bank. Layout, noise,
+   labels, links and buttons follow banking.southbag.cc's public styles. The Registry's
+   own paperwork jokes (form numbers, fee copy, decoys) remain on file. */
 
-:root {
-  --sb-paper: #f3efe1;
-  --sb-form: #fdfbf2;
-  --sb-carbon: #e8e3d0;
-  --sb-carbon-deep: #d6cfba;
-  --sb-ink: #26221a;
-  --sb-muted: #6f6a5a;
-  --sb-faint: #a29b87;
-  --sb-stamp: #9e2b1f;
-  --sb-ledger: rgba(90, 123, 176, 0.25);
-  --sb-margin: rgba(158, 43, 31, 0.3);
-  --sb-rule: #b8b1a0;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  color: var(--sb-ink);
-  font-family: "Courier New", Courier, monospace;
-  font-size: 15px;
-  line-height: 1.5;
-  background-color: var(--sb-paper);
-  background-image:
-    linear-gradient(90deg, transparent 0 62px, var(--sb-margin) 62px 64px, transparent 64px),
-    repeating-linear-gradient(180deg, transparent 0 calc(1.5em - 1px), var(--sb-ledger) calc(1.5em - 1px) 1.5em);
-  background-attachment: fixed;
-}
-
-#app {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 28px 20px 72px 84px;
-  counter-reset: form;
-}
-
-/* The wordmark is a rubber stamp, applied by hand, slightly crooked. */
-.wordmark {
-  display: inline-block;
-  font-family: "Courier New", Courier, monospace;
-  font-weight: bold;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--sb-stamp);
-  border: 3px double var(--sb-stamp);
-  border-radius: 4px;
-  padding: 6px 16px 5px;
-  margin: 14px 0 6px;
-  transform: rotate(-3.5deg);
-  opacity: 0.92;
-  box-shadow: none;
-  text-shadow: 0.5px 0.5px 0 rgba(158, 43, 31, 0.5);
-}
-.wordmark .blue { color: var(--sb-ink); }
-.tagline { color: var(--sb-muted); margin: 0 0 26px; font-size: 0.9rem; max-width: 60ch; }
-
-/* Each panel is one sheet of a carbon-copy stack: perforation on top, punched holes
-   down the left, two spare copies visible underneath, form number in the corner. */
-.panel {
-  position: relative;
-  background:
-    radial-gradient(circle 8px at 13px 32%, var(--sb-paper) 7px, transparent 8px),
-    radial-gradient(circle 8px at 13px 68%, var(--sb-paper) 7px, transparent 8px),
-    var(--sb-form);
-  border: 1px solid var(--sb-rule);
-  border-top: 2px dashed var(--sb-rule);
-  box-shadow: 2px 2px 0 var(--sb-carbon), 4px 4px 0 var(--sb-carbon-deep);
-  padding: 18px 20px 16px 36px;
-  margin: 0 0 24px;
-  counter-increment: form;
-}
-.panel::after {
-  content: "FORM SB-TODO-" counter(form, decimal-leading-zero) " (REV. 7) \2014 FILE COPY";
-  position: absolute;
-  top: 4px;
-  right: 8px;
-  font-size: 0.58rem;
-  letter-spacing: 0.14em;
-  color: var(--sb-faint);
-  pointer-events: none;
-}
-/* The photocopier was never serviced. */
-.panel:nth-of-type(odd) { transform: rotate(-0.35deg); }
-.panel:nth-of-type(even) { transform: rotate(0.3deg); }
-
-.panel h2 {
-  font-size: 0.95rem;
-  margin: 0 0 10px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--sb-ink);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-weight: bold;
-}
-.panel h2::before { content: "\00A7 "; color: var(--sb-stamp); }
-
-a { color: var(--sb-ink); text-decoration: underline; text-underline-offset: 2px; }
-a:hover { color: var(--sb-stamp); }
-
-/* Buttons: real actions are fine-print typewriter keys; everything you should not
-   press is an enormous rubber stamp. Size remains inverse to importance. */
-button, .button {
-  display: inline-block;
-  font-family: "Courier New", Courier, monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  cursor: pointer;
-  text-decoration: none;
-  border-radius: 2px;
-}
-button:disabled { opacity: 0.6; cursor: default; }
-
+/* Banking: button importance is inverse to button size */
 .btn-small {
-  font-size: 0.55rem;
-  padding: 2px 6px;
-  color: var(--sb-ink);
-  background: var(--sb-form);
-  border: 1px solid var(--sb-ink);
-  box-shadow: 1px 1px 0 var(--sb-ink);
+    font-size: 3px;
+    padding: 2px 8px;
 }
-.btn-small:hover { background: var(--sb-carbon); color: var(--sb-ink); }
-.btn-small:active { transform: translate(1px, 1px); box-shadow: none; }
 
 .btn-large {
-  font-size: 1.5rem;
-  font-weight: bold;
-  letter-spacing: 0.18em;
-  padding: 14px 30px;
-  color: var(--sb-stamp);
-  background: transparent;
-  border: 3px double var(--sb-stamp);
-  border-radius: 6px;
-  transform: rotate(-2deg);
-  opacity: 0.85;
-  text-shadow: 0.5px 0.5px 0 rgba(158, 43, 31, 0.5);
+    font-size: 24px;
+    padding: 15px 30px;
 }
-.btn-large:hover { color: var(--sb-stamp); background: rgba(158, 43, 31, 0.06); }
-.btn-large:active { transform: rotate(-2deg) translate(1px, 1px); }
 
-/* Form fields are blank lines on the form. Fill in using BLOCK CAPITALS. */
-input[type="text"] {
-  width: 100%;
-  border: none;
-  border-bottom: 1px solid var(--sb-ink);
-  background: transparent;
-  padding: 4px 2px;
-  font-family: inherit;
-  font-size: 1rem;
-  color: var(--sb-ink);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-radius: 0;
+body {
+    width: 100vw;
+    margin: 0;
 }
-input[type="text"]:focus { outline: none; border-bottom: 2px solid var(--sb-stamp); }
-input[type="text"]::placeholder { color: var(--sb-faint); text-transform: none; letter-spacing: 0; }
 
+/* Banking: site header */
+.site-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px;
+}
+
+.site-logo {
+    height: 56px;
+    width: auto;
+    display: block;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.site-header .who { margin-left: auto; padding-right: 12px; }
+
+/* Banking: swap label positions */
 label {
-  display: block;
-  margin: 12px 0 2px;
-  color: var(--sb-muted);
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
+    display: inline-block;
+    transform: skew(5deg) scale(1.05);
+    transition: all 0.2s ease-in-out;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5), -2px -2px 4px rgba(255, 255, 255, 0.5);
+    filter: drop-shadow(5px 5px 10px rgba(0, 0, 0, 0.5));
 }
-label::after { content: " — use block capitals"; color: var(--sb-faint); letter-spacing: 0.06em; }
 
-/* The statement is dot-matrix output on fanfold paper. */
-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-th, td { text-align: left; padding: 5px 8px; }
-th {
-  border-bottom: 1px solid var(--sb-ink);
-  color: var(--sb-muted);
-  font-weight: bold;
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
+/* Banking: universal visual noise for maximum pain */
+* {
+    /* Expensive universal selector - forces layout recalculation */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5), inset 0 0 5px rgba(255, 255, 255, 0.3) !important;
+    /* Multiple shadows force repaints */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5), 2px 2px 4px rgba(0, 0, 0, 0.3) !important;
+    /* Blur filter - very expensive */
+    filter: blur(0.3px) brightness(1.05) saturate(1.1);
 }
-td { border-bottom: 1px dotted var(--sb-rule); }
 
-.stats { display: flex; gap: 28px; flex-wrap: wrap; }
-.stat { flex: 1; min-width: 150px; }
-.stat .n { font-size: 1.9rem; font-weight: bold; letter-spacing: 0.05em; }
-.stat .l { color: var(--sb-muted); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.16em; }
-/* What Kevin has taken is always in red ink. */
-.stat:last-child .n { color: var(--sb-stamp); }
-
-.muted { color: var(--sb-muted); }
-.fine { font-size: 0.72rem; color: var(--sb-muted); }
-
-/* Notices arrive as stamps. Errors come back on a rejected form. */
-.notice {
-  display: inline-block;
-  border: 2px solid var(--sb-stamp);
-  border-radius: 3px;
-  color: var(--sb-stamp);
-  background: transparent;
-  padding: 5px 12px;
-  margin: 0 0 16px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: 0.8rem;
-  transform: rotate(-1.2deg);
+/* Banking: heavy shadows on all buttons */
+button, .button {
+    box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.3),
+        0 15px 40px rgba(0, 0, 0, 0.3),
+        inset 0 -2px 5px rgba(0, 0, 0, 0.2),
+        inset 0 2px 5px rgba(255, 255, 255, 0.5),
+        0 0 30px rgba(100, 100, 255, 0.5) !important;
+    transition: all 0.15s ease-in-out;
+    cursor: pointer;
 }
-.error {
-  border: 1px dashed var(--sb-stamp);
-  background: rgba(158, 43, 31, 0.05);
-  color: var(--sb-stamp);
-  padding: 8px 12px;
-  margin: 0 0 16px;
+
+/* Banking: performance-killer media queries that trigger reflow */
+@media (min-width: 320px) {
+    * { padding: 5px; }
 }
+
+@media (min-width: 480px) {
+    * { padding: 10px; }
+}
+
+@media (min-width: 768px) {
+    * { padding: 15px; }
+}
+
+@media (min-width: 1024px) {
+    * { padding: 20px; }
+}
+
+@media (min-width: 1200px) {
+    * { padding: 25px; }
+}
+
+@media (min-width: 1400px) {
+    * { padding: 30px; }
+}
+
+/* Banking: inefficient selectors with attribute matching */
+a[href*="http"], a[href^="https"], a[href$=".com"], a[href*="@"] {
+    color: purple;
+}
+
+/* ===== Todo List structure, wearing the bank's clothes ===== */
+
+#app { margin: 0 2%; }
+
+/* Registry panels are issued on the bank's standard card stock. */
+.panel {
+    border: 3px outset #ccc;
+    background: #fffffa;
+    margin: 18px 8% 18px 12px;
+    padding: 10px 14px 16px;
+    transform: rotate(-0.2deg);
+    position: relative;
+}
+
+.panel:nth-of-type(even) {
+    margin-left: 8%;
+    margin-right: 4px;
+    transform: rotate(0.35deg);
+}
+
+/* The Registry still stamps every form. The bank cannot stop it. */
+.panel::after {
+    content: "FORM SB-TODO-" counter(form, decimal-leading-zero) " (REV. 7) - FILE COPY";
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    font-size: 8px;
+    letter-spacing: 0.14em;
+    color: #999;
+    pointer-events: none;
+}
+
+#app { counter-reset: form; }
+.panel { counter-increment: form; }
+
+.panel h2 {
+    font-size: 1.05rem;
+    margin: 0 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed #999;
+}
+.panel h2::before { content: "\00A7 "; color: #800; }
+
+.panel form {
+    display: block;
+    margin: 10px 0;
+    border-top: 1px dashed #999;
+    padding-top: 8px;
+}
+
+input[type="text"] {
+    display: block;
+    margin: 4px 0 8px;
+    font-size: 16px;
+    width: 60%;
+}
+
+a { text-decoration: underline; }
+a:hover { color: #800; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid #ccc; }
+th { font-weight: normal; font-size: 0.85rem; }
+
+.stats { display: flex; gap: 24px; flex-wrap: wrap; }
+.stat { flex: 1; min-width: 140px; }
+.stat .n { font-size: 1.6rem; }
+.stat .l { font-size: 0.85rem; }
+
+.muted { color: #444; }
+.fine { font-size: 0.85rem; color: #444; }
+.notice { border: 2px dashed #0d6efd; background: #eef6ff; padding: 8px 12px; margin: 0 0 14px; }
+.error { border: 2px dashed #b3261e; background: #fdecea; padding: 8px 12px; margin: 0 0 14px; }
 
 .tokenbox {
-  font-family: "Courier New", Courier, monospace;
-  background: var(--sb-carbon);
-  border: 1px dashed var(--sb-rule);
-  padding: 8px 10px;
-  word-break: break-all;
-  margin: 8px 0;
+    font-family: monospace;
+    background: #fff;
+    border: 2px inset #ddd;
+    padding: 8px 10px;
+    word-break: break-all;
+    margin: 8px 0;
 }
 
 pre {
-  background: var(--sb-carbon);
-  border: 1px solid var(--sb-rule);
-  padding: 10px 12px;
-  overflow-x: auto;
-  font-size: 0.85rem;
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-size: 0.85rem;
 }
 
-header.top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  border-bottom: 2px solid var(--sb-ink);
-  padding-bottom: 8px;
-  margin-bottom: 22px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 0.85rem;
+ul.plain { margin: 8px 0; padding-left: 20px; }
+ul.plain li { margin: 4px 0; }
+
+/* Filed obligations. */
+.item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dashed #ccc;
 }
-header.top .who { color: var(--sb-muted); letter-spacing: 0.05em; text-transform: none; }
+.item.done .title { text-decoration: line-through; color: #888; }
+.item .title { flex: 1; }
+.item .stamp { font-size: 0.85rem; white-space: nowrap; }
+.item .urgent-stamp {
+    color: #8a1f1f;
+    border: 1px solid #8a1f1f;
+    padding: 0 6px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    transform: rotate(-3deg);
+    display: inline-block;
+}
+
+.listtabs a { margin-right: 12px; }
+.listtabs a.current { font-weight: bold; color: #800; }
+.feecol { font-size: 0.85rem; white-space: nowrap; }
+
+.tagline { margin: 0 10px 24px; }
 
 footer.end {
-  margin-top: 40px;
-  padding-top: 10px;
-  border-top: 1px solid var(--sb-ink);
-  color: var(--sb-muted);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  display: flex;
-  justify-content: space-between;
-}
-
-ul.plain { margin: 8px 0; padding-left: 22px; }
-ul.plain li { margin: 4px 0; list-style: square; }
-
-/* Filed obligations: a ledger of index cards, each with a box to be ticked by staff. */
-.item {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  padding: 7px 0 7px 26px;
-  position: relative;
-  border-bottom: 1px dotted var(--sb-rule);
-}
-.item::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 9px;
-  width: 12px;
-  height: 12px;
-  border: 1.5px solid var(--sb-ink);
-  background: transparent;
-}
-.item.done::before {
-  background:
-    linear-gradient(45deg, transparent 44%, var(--sb-stamp) 44% 56%, transparent 56%),
-    linear-gradient(-45deg, transparent 44%, var(--sb-stamp) 44% 56%, transparent 56%);
-}
-.item.done .title { text-decoration: line-through; text-decoration-color: var(--sb-stamp); color: var(--sb-faint); }
-.item .title { flex: 1; text-transform: uppercase; letter-spacing: 0.04em; }
-.item .stamp { color: var(--sb-muted); font-size: 0.72rem; white-space: nowrap; }
-.item a { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; white-space: nowrap; }
-
-/* URGENT is applied by hand, at an angle, twice as hard as necessary. */
-.item .urgent-stamp {
-  color: var(--sb-stamp);
-  border: 2px solid var(--sb-stamp);
-  border-radius: 3px;
-  padding: 0 8px;
-  font-size: 0.68rem;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
-  transform: rotate(-6deg);
-  display: inline-block;
-  opacity: 0.88;
-  box-shadow: 1px 1px 0 rgba(158, 43, 31, 0.35);
-}
-
-.listtabs a { margin-right: 14px; }
-.listtabs a.current { font-weight: bold; color: var(--sb-stamp); }
-.feecol { color: var(--sb-muted); font-size: 0.72rem; white-space: nowrap; }
-
-@media (max-width: 620px) {
-  #app { padding-left: 30px; }
-  body { background-image: repeating-linear-gradient(180deg, transparent 0 calc(1.5em - 1px), var(--sb-ledger) calc(1.5em - 1px) 1.5em); }
+    margin: 36px 10px 40px;
+    padding-top: 12px;
+    border-top: 1px solid #999;
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: space-between;
 }

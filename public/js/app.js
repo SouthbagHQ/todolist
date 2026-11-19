@@ -34,12 +34,13 @@ const when = (ms) => {
   return new Date(ms).toLocaleString('en-AU', { dateStyle: 'medium', timeStyle: 'short' });
 };
 
-const WORDMARK = `<h1 class="wordmark">Southbag <span class="blue">Todo List</span></h1>`;
+const WORDMARK = `<header class="site-header"><img class="site-logo" src="/logo.png" alt="Southbag Todo List Logo"><h2>Southbag Todo List</h2></header>`;
 const FOOTER = `<footer class="end"><span>Southbag Institutional Services Ltd.</span><span>Kevin is watching.</span></footer>`;
 
 function signedOut(reason) {
   app.innerHTML = `
     ${WORDMARK}
+    <h1>Welcome to the Southbag Todo List</h1>
     <p class="tagline">The official register of unfinished business of the Southbag Global Enterprise Network.</p>
     ${reason ? `<div class="error">${esc(reason)}</div>` : ''}
     <div class="panel">
@@ -63,8 +64,9 @@ function signedOut(reason) {
 }
 
 function header(user) {
-  return `<header class="top">
-    <strong>Southbag Todo List</strong>
+  return `<header class="site-header">
+    <img class="site-logo" src="/logo.png" alt="Southbag Todo List Logo">
+    <h2>Southbag Todo List</h2>
     <span class="who">@${esc(user.handle)} &middot; <a href="/auth/logout">Sign out</a></span>
   </header>`;
 }
