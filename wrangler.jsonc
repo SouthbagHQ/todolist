@@ -1,0 +1,39 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Account freeze: `wrangler secret put IDENTITY_INTERNAL_SECRET` (Todo List's entry from
+  // Identity's INTERNAL_API_SECRETS, key "southbag-todolist"). Required in production -
+  // npm run deploy checks.
+  "name": "southbag-todolist",
+  "account_id": "1044a3131c99356eba069325d3be3788",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-15",
+  "workers_dev": true,
+  "routes": [{ "pattern": "todolist.southbag.cc", "custom_domain": true }],
+  // Otherwise `wrangler dev` rewrites request URLs to the route's host, which breaks local
+  // sign-in and the localhost-only test setup.
+  "dev": { "host": "localhost:8787" },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // Static files are served for free without waking the Worker. Only these paths run code.
+    "run_worker_first": ["/api/*", "/auth/*"],
+    "not_found_handling": "single-page-application"
+  },
+  // Lists, items, sessions, the fee ledger: one D1 database.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "southbag-todolist",
+      "database_id": "fdc13346-be00-45bb-9cf8-39384b2c3ef1",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // The fees are taken from Southbag Online Banking through its Billing entrypoint
+  // (RPC, not public). Deploy banking first. See src/lib/banking.ts.
+  "services": [{ "binding": "BANKING", "service": "southbag-online-banking", "entrypoint": "Billing" }],
+  "triggers": {
+    // Hourly janitor: expired OAuth states and sessions.
+    "crons": ["51 * * * *"]
+  },
+  "observability": { "enabled": true }
+}
