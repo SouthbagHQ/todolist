@@ -6,11 +6,11 @@ account for nearly everything. Kevin gets His cut. Fees are final.
 
 The fee schedule:
 
-- **$0.25** to establish a list. The first one is not free. None of them are.
+- **$0.25** to establish a list. The first one is not complimentary. None of them are.
 - **$0.02** to file an item (Form TODO-1 Lodging Fee).
 - **$0.05** to complete an item (Completion Processing Fee).
 - **$0.10** to reopen one (un-completing is more paperwork than completing).
-- **$0.50** to escalate an item to Urgent. De-escalation is free; Kevin does not charge for mercy.
+- **$0.50** to escalate an item to Urgent. De-escalation carries no charge; Kevin does not charge for mercy.
 - **$0.01** to amend the filed wording.
 - **$0.10** for an itemised statement of the fees. The statement includes the charge for the statement.
 - **Deletion is not offered.** A deleted item would be an admission the paperwork was unnecessary.

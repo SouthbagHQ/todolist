@@ -104,7 +104,7 @@ async function signedIn(user, { welcome, notice }) {
         ? `<a href="#" data-act="reopen" data-id="${esc(item.id)}">Reopen (${cents(fees.reopen_cents)})</a>`
         : `<a href="#" data-act="complete" data-id="${esc(item.id)}">Complete (${cents(fees.complete_cents)})</a>`}
       ${item.urgent
-        ? `<a href="#" data-act="unurgent" data-id="${esc(item.id)}">De-escalate (free)</a>`
+        ? `<a href="#" data-act="unurgent" data-id="${esc(item.id)}">De-escalate (no charge)</a>`
         : `<a href="#" data-act="urgent" data-id="${esc(item.id)}">Escalate (${cents(fees.urgent_cents)})</a>`}
       <a href="#" data-act="amend" data-id="${esc(item.id)}">Amend (${cents(fees.amend_cents)})</a>
       <a href="#" data-act="delete" data-id="${esc(item.id)}">Delete</a>
@@ -152,7 +152,7 @@ async function signedIn(user, { welcome, notice }) {
 
     <div class="panel">
       <h2>Establish a list</h2>
-      <p class="fine">A new list costs ${cents(fees.list_cents)}. The first one is not free. None of them are.</p>
+      <p class="fine">A new list costs ${cents(fees.list_cents)}. The first one is not complimentary. None of them are.</p>
       <form id="new-list">
         <label for="l-name">list name (your real list name)</label>
         <input id="l-name" type="text" placeholder="Enter password" autocomplete="off" required>
@@ -167,7 +167,7 @@ async function signedIn(user, { welcome, notice }) {
       <p class="fine">Requesting a statement costs ${cents(fees.statement_cents)}. The statement includes
       the charge for the statement.</p>
       <p><button id="statement" class="btn-small">Request statement (${cents(fees.statement_cents)})</button>
-      <button class="btn-large" data-nope>Remain ignorant (free)</button></p>
+      <button class="btn-large" data-nope>Remain ignorant (fr**)</button></p>
       <div id="statement-result"></div>
     </div>
 
