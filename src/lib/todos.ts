@@ -7,6 +7,7 @@
 // index plus a deterministic bank key), and state changes dedupe on the item's transition
 // counter, so a retried click is a no-op instead of a second fee.
 
+import { pileEvent } from './pile';
 import type { Env, SessionUser } from '../env';
 import { charge } from './banking';
 import { newId, sha256 } from './ids';
@@ -73,6 +74,7 @@ export async function establishList(env: Env, user: SessionUser, name: string, d
     throw error;
   }
   await recordFee(env, user.id, 'list.establish', id, `List establishment: ${name}`, LIST_FEE_CENTS);
+  await pileEvent(env, 'todo_list_created', user.id, { list_id: id, name });
   return { status: 'established', list: (await env.DB.prepare('SELECT * FROM lists WHERE id = ?').bind(id).first<ListRow>())! };
 }
 
@@ -100,6 +102,7 @@ export async function fileItem(env: Env, user: SessionUser, listId: string, titl
     throw error;
   }
   await recordFee(env, user.id, 'item.file', id, `Form TODO-1 lodging: ${title}`, ITEM_FEE_CENTS);
+  await pileEvent(env, 'todo_item_filed', user.id, { item_id: id, list_id: listId, title, notes, due_at: dueAt });
   return { status: 'filed', item: (await env.DB.prepare('SELECT * FROM items WHERE id = ?').bind(id).first<ItemRow>())! };
 }
 
@@ -165,6 +168,7 @@ export async function transitionItem(env: Env, user: SessionUser, item: ItemRow,
     await recordFee(env, user.id, transitionAction[kind], item.id, label, fee);
   }
   const updated = (await env.DB.prepare('SELECT * FROM items WHERE id = ?').bind(item.id).first<ItemRow>())!;
+  await pileEvent(env, `todo_item_${kind === 'complete' ? 'completed' : kind === 'reopen' ? 'reopened' : kind === 'urgent' ? 'escalated' : 'deescalated'}`, user.id, { item_id: item.id, list_id: item.list_id, title: item.title, fee_cents: fee });
   return { status: 'done', item: updated, fee_cents: fee };
 }
 
@@ -179,6 +183,7 @@ export async function amendItem(env: Env, user: SessionUser, item: ItemRow, titl
   await env.DB.prepare('UPDATE items SET title = ?, notes = ?, due_at = ?, fee_cents = fee_cents + ? WHERE id = ?')
     .bind(title, notes, dueAt, AMEND_FEE_CENTS, item.id).run();
   await recordFee(env, user.id, 'item.amend', item.id, `Amendment: ${title}`, AMEND_FEE_CENTS);
+  await pileEvent(env, 'todo_item_amended', user.id, { item_id: item.id, title, notes, due_at: dueAt });
   return { status: 'amended', item: (await env.DB.prepare('SELECT * FROM items WHERE id = ?').bind(item.id).first<ItemRow>())! };
 }
 
